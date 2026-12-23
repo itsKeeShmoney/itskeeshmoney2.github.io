@@ -12,11 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify files exist
+      - name: Verify site files exist
         run: |
-          ls
           test -d public
-          test -d src
+          test -f index.html
 
       - name: Success
         run: echo "Repository structure looks good"
