@@ -1,0 +1,41 @@
+name: Deploy static site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-static-web-apps-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare static site
+        run: |
+          mkdir -p deployment-site/assets/media
+          cp index.html home.html products.html account.html 404.html style.css script.js site-config.js staticwebapp.config.json deployment-site/
+          cp assets/media/welcome-loop.mp4 deployment-site/assets/media/
+          test -s deployment-site/index.html
+          test -s deployment-site/home.html
+          test -s deployment-site/assets/media/welcome-loop.mp4
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          action: upload
+          app_location: deployment-site
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
+          production_branch: main
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_WORTHIT }}
