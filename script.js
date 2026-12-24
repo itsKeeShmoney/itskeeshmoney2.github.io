@@ -31,13 +31,17 @@
     const status = document.getElementById("videoStatus");
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    video.muted = true;
+    video.playsInline = true;
+    video.autoplay = !motion.matches;
     video.controls = false;
 
     function updateControls() {
-      if (!toggle || !status) return;
-      toggle.hidden = false;
-      toggle.textContent = video.paused ? "Play welcome film" : "Pause welcome film";
-      status.textContent = video.paused ? "Welcome film is paused." : "Welcome film is playing.";
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.textContent = video.paused ? "Play welcome film" : "Pause welcome film";
+      }
+      if (status) status.textContent = video.paused ? "Welcome film is paused." : "Welcome film is playing.";
     }
     async function playVideo() {
       try {
@@ -45,7 +49,7 @@
         updateControls();
       } catch {
         updateControls();
-        if (status) status.textContent = "The film could not play. You can still explore the site.";
+        if (status) status.textContent = "The welcome film could not start automatically. You can still enter Worth It Global.";
       }
     }
     if (toggle) {
@@ -66,13 +70,16 @@
     if (source) source.addEventListener("error", videoUnavailable);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) video.pause();
+      else if (!motion.matches) playVideo();
     });
     window.addEventListener("pagehide", () => video.pause());
     document.querySelectorAll('a[href="home.html"], a[href="products.html"], a[href="account.html"]').forEach(link => {
       link.addEventListener("click", () => video.pause());
     });
     const onMotionChange = event => {
+      video.autoplay = !event.matches;
       if (event.matches) video.pause();
+      else if (!document.hidden) playVideo();
     };
     if (typeof motion.addEventListener === "function") motion.addEventListener("change", onMotionChange);
     else if (typeof motion.addListener === "function") motion.addListener(onMotionChange);
