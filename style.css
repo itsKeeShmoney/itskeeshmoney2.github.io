@@ -166,7 +166,7 @@ p { max-width: 65ch; }
 .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
 #welcomeScreen { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; }
 .welcome-page { overflow: hidden; background: #000; }
-#welcomeScreen > #welcomeVideo { position: fixed; inset: 0 0 auto; z-index: -1; width: 100vw; height: 100vh; height: 100dvh; object-fit: cover; object-position: center; pointer-events: none; }
+#welcomeScreen > #welcomeVideo { position: fixed; inset: 0 0 auto; z-index: -1; width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; object-position: center; pointer-events: none; }
 .welcome-entry { position: fixed; inset: 0; z-index: 1; display: block; }
 .welcome-entry:focus-visible { outline-offset: -8px; }
 .welcome-contacts { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); left: max(1rem, env(safe-area-inset-left)); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
