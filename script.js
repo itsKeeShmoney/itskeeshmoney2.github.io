@@ -29,12 +29,13 @@
     const video = document.getElementById("welcomeVideo");
     const toggle = document.getElementById("videoToggle");
     const status = document.getElementById("videoStatus");
-    if (!video || !toggle || !status) return;
+    if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     video.controls = false;
-    toggle.hidden = false;
 
     function updateControls() {
+      if (!toggle || !status) return;
+      toggle.hidden = false;
       toggle.textContent = video.paused ? "Play welcome film" : "Pause welcome film";
       status.textContent = video.paused ? "Welcome film is paused." : "Welcome film is playing.";
     }
@@ -44,18 +45,21 @@
         updateControls();
       } catch {
         updateControls();
-        status.textContent = "The film could not play. You can still explore the site.";
+        if (status) status.textContent = "The film could not play. You can still explore the site.";
       }
     }
-    toggle.addEventListener("click", () => {
-      if (video.paused) playVideo();
-      else video.pause();
-    });
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        if (video.paused) playVideo();
+        else video.pause();
+      });
+    }
     video.addEventListener("play", updateControls);
     video.addEventListener("pause", updateControls);
     function videoUnavailable() {
-      toggle.hidden = true;
-      status.textContent = "The film is unavailable. You can still explore the site.";
+      if (toggle) toggle.hidden = true;
+      if (status) status.textContent = "The film is unavailable. You can still explore the site.";
     }
     video.addEventListener("error", videoUnavailable);
     const source = video.querySelector("source");
