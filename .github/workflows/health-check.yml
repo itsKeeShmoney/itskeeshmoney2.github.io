@@ -12,11 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify files exist
+      - name: Verify root site and API files
         run: |
           ls
           test -d public
-          test -d src
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          test -f api/pom.xml
+          test -d api/src/main/java
 
       - name: Success
         run: echo "Repository structure looks good"
