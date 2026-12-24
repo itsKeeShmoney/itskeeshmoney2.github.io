@@ -4,7 +4,7 @@ A custom-built streetwear pre-launch website. GitHub is the source of truth; the
 
 ## Pre-launch scope
 
-The authentic welcome film leads to the brand home, forthcoming WORTHIT OG and WORTHIT ANIME collections, and member-access-coming-at-launch information. The site is responsive, supports keyboard navigation and reduced motion, and provides video pause controls. Collection teasers are editorial previews, not merchandise for sale.
+The authentic welcome film fills the entry screen; clicking anywhere continues to a simple white launch message. The Instagram handle is linked on the welcome screen, and support email is on the message screen. Edit the copy in `home.html` to revise the launch message. The former product and account URLs redirect to the message screen; there is no customer-facing product page. The site supports keyboard navigation and respects reduced-motion preferences.
 
 Customer registration, checkout, newsletter submissions, inventory and orders are intentionally not enabled. The API returns an empty pre-launch catalog rather than invented products. This release does not collect passwords, card information or customer submissions.
 
