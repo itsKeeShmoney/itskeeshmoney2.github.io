@@ -166,12 +166,18 @@ p { max-width: 65ch; }
 .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
 #welcomeScreen { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; }
 .welcome-page { overflow: hidden; background: #000; }
-#welcomeScreen > #welcomeVideo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+#welcomeScreen > #welcomeVideo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100vh; height: 100dvh; object-fit: cover; pointer-events: none; }
 .welcome-entry { position: fixed; inset: 0; z-index: 1; display: block; }
 .welcome-entry:focus-visible { outline-offset: -8px; }
 .welcome-instagram { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 2; display: inline-flex; min-height: 44px; align-items: center; padding: 0.6rem 0.9rem; background: #fff; color: #111; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.welcome-instagram { gap: 0.5rem; }
+.welcome-instagram svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.welcome-instagram .instagram-dot { fill: currentColor; stroke: none; }
 .welcome-instagram:hover { background: #eee; color: #111; }
 .welcome-instagram:focus-visible { outline-color: #fff; outline-offset: 3px; }
+.welcome-support { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); left: max(1rem, env(safe-area-inset-left)); z-index: 2; display: inline-flex; min-height: 44px; align-items: center; padding: 0.6rem 0.9rem; background: #fff; color: #111; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.welcome-support:hover { background: #eee; color: #111; }
+.welcome-support:focus-visible { outline-color: #fff; outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .home-page { color-scheme: light; background: #fff; color: #111; }
 .home-page a { color: inherit; }
@@ -234,6 +240,8 @@ p { max-width: 65ch; }
   .store-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
 }
 @media (max-width: 760px) {
+  #welcomeScreen > #welcomeVideo { object-fit: contain; }
+  .welcome-instagram, .welcome-support { padding: 0.5rem 0.6rem; font-size: 0.75rem; }
   .home-hero, .brand-section, .member-panel { grid-template-columns: 1fr; }
   .hero-copy h1 { font-size: clamp(2.7rem, 11vw, 5.5rem); }
   .hero-film { max-width: 500px; width: 100%; }
@@ -254,6 +262,8 @@ p { max-width: 65ch; }
   .store-footer p { grid-column: 1 / -1; grid-row: 2; text-align: left; }
 }
 @media (max-width: 480px) {
+  .welcome-instagram { gap: 0.35rem; }
+  .welcome-instagram svg { width: 1.05rem; height: 1.05rem; }
   .mainHeader { align-items: flex-start; flex-direction: column; gap: 1rem; }
   nav { gap: 0.25rem 0.75rem; }
   .actions { align-items: flex-start; flex-direction: column; gap: 0.75rem; }
@@ -270,6 +280,9 @@ p { max-width: 65ch; }
   .store-contact { grid-column: auto; grid-row: auto; }
   .store-footer p { grid-column: auto; grid-row: auto; }
   .store-footer a:last-child { justify-self: start; }
+}
+@media (max-width: 360px) {
+  .welcome-support { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
