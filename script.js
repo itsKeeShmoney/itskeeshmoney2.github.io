@@ -38,8 +38,7 @@
 
     function updateControls() {
       if (toggle) {
-        toggle.hidden = false;
-        toggle.textContent = video.paused ? "Play welcome film" : "Pause welcome film";
+        toggle.hidden = !video.paused;
       }
       if (status) status.textContent = video.paused ? "Welcome film is paused." : "Welcome film is playing.";
     }
@@ -49,15 +48,13 @@
         updateControls();
       } catch {
         updateControls();
-        if (status) status.textContent = "The welcome film could not start automatically. You can still enter Worth It Global.";
+        if (toggle) toggle.hidden = false;
+        if (status) status.textContent = "Tap Play welcome film to start the video.";
       }
     }
     if (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener("click", () => {
-        if (video.paused) playVideo();
-        else video.pause();
-      });
+      toggle.hidden = true;
+      toggle.addEventListener("click", playVideo);
     }
     video.addEventListener("play", updateControls);
     video.addEventListener("pause", updateControls);
