@@ -169,6 +169,8 @@ p { max-width: 65ch; }
 #welcomeScreen > #welcomeVideo { position: fixed; inset: 0 0 auto; z-index: -1; width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; object-position: center; pointer-events: none; }
 .welcome-entry { position: fixed; inset: 0; z-index: 1; display: block; }
 .welcome-entry:focus-visible { outline-offset: -8px; }
+.welcome-play { position: fixed; top: 50%; left: 50%; z-index: 3; min-height: 48px; padding: 0.7rem 1rem; transform: translate(-50%, -50%); border: 0; background: #fff; color: #111; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.welcome-play:focus-visible { outline-color: #fff; outline-offset: 3px; }
 .welcome-contacts { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); left: max(1rem, env(safe-area-inset-left)); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
 .welcome-contacts a { display: inline-flex; min-height: 44px; align-items: center; color: #fff; font-size: 0.85rem; font-weight: 700; text-decoration: none; text-shadow: 0 1px 4px #000, 0 0 8px #000; pointer-events: auto; }
 .welcome-instagram { gap: 0.45rem; }
