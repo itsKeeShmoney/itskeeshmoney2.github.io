@@ -31,33 +31,49 @@
     const status = document.getElementById("videoStatus");
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let playRequest = null;
     video.muted = true;
     video.playsInline = true;
     video.autoplay = !motion.matches;
     video.controls = false;
+    if (motion.matches) video.pause();
 
     function updateControls() {
-      if (toggle) {
-        toggle.hidden = !video.paused;
-      }
+      if (toggle) toggle.hidden = !video.paused;
       if (status) status.textContent = video.paused ? "Welcome film is paused." : "Welcome film is playing.";
     }
-    async function playVideo() {
-      try {
-        await video.play();
+    function playVideo(manual = false) {
+      if ((!manual && motion.matches) || document.hidden) {
         updateControls();
-      } catch {
+        return Promise.resolve();
+      }
+      if (!video.paused && !video.ended) {
+        updateControls();
+        return Promise.resolve();
+      }
+      if (playRequest) return playRequest;
+      playRequest = video.play().then(() => {
+        updateControls();
+      }).catch(() => {
         updateControls();
         if (toggle) toggle.hidden = false;
         if (status) status.textContent = "Tap Play welcome film to start the video.";
-      }
+      }).finally(() => {
+        playRequest = null;
+      });
+      return playRequest;
+    }
+    function tryAutoplay() {
+      if (!motion.matches && !document.hidden) playVideo();
     }
     if (toggle) {
       toggle.hidden = true;
-      toggle.addEventListener("click", playVideo);
+      toggle.addEventListener("click", () => playVideo(true));
     }
     video.addEventListener("play", updateControls);
     video.addEventListener("pause", updateControls);
+    video.addEventListener("loadedmetadata", tryAutoplay);
+    video.addEventListener("canplay", tryAutoplay);
     function videoUnavailable() {
       if (toggle) toggle.hidden = true;
       if (status) status.textContent = "The film is unavailable. You can still explore the site.";
@@ -66,8 +82,7 @@
     const source = video.querySelector("source");
     if (source) source.addEventListener("error", videoUnavailable);
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) video.pause();
-      else if (!motion.matches) playVideo();
+      if (!document.hidden) tryAutoplay();
     });
     window.addEventListener("pagehide", () => video.pause());
     document.querySelectorAll('a[href="home.html"], a[href="products.html"], a[href="account.html"]').forEach(link => {
@@ -76,14 +91,13 @@
     const onMotionChange = event => {
       video.autoplay = !event.matches;
       if (event.matches) video.pause();
-      else if (!document.hidden) playVideo();
+      else tryAutoplay();
     };
     if (typeof motion.addEventListener === "function") motion.addEventListener("change", onMotionChange);
     else if (typeof motion.addListener === "function") motion.addListener(onMotionChange);
     updateControls();
-    if (!motion.matches && !document.hidden) playVideo();
+    tryAutoplay();
   }
-
   function setupAccount() {
     const actions = document.getElementById("accountActions");
     const status = document.getElementById("accountStatus");
