@@ -27,7 +27,6 @@
 
   function setupWelcome() {
     const video = document.getElementById("welcomeVideo");
-    const toggle = document.getElementById("videoToggle");
     const status = document.getElementById("videoStatus");
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,26 +37,24 @@
     video.controls = false;
     if (motion.matches) video.pause();
 
-    function updateControls() {
-      if (toggle) toggle.hidden = !video.paused;
+    function updateStatus() {
       if (status) status.textContent = video.paused ? "Welcome film is paused." : "Welcome film is playing.";
     }
-    function playVideo(manual = false) {
-      if ((!manual && motion.matches) || document.hidden) {
-        updateControls();
+    function playVideo() {
+      if (motion.matches || document.hidden) {
+        updateStatus();
         return Promise.resolve();
       }
       if (!video.paused && !video.ended) {
-        updateControls();
+        updateStatus();
         return Promise.resolve();
       }
       if (playRequest) return playRequest;
       playRequest = video.play().then(() => {
-        updateControls();
+        updateStatus();
       }).catch(() => {
-        updateControls();
-        if (toggle) toggle.hidden = false;
-        if (status) status.textContent = "Tap Play welcome film to start the video.";
+        updateStatus();
+        if (status) status.textContent = "The welcome film could not start automatically.";
       }).finally(() => {
         playRequest = null;
       });
@@ -66,17 +63,12 @@
     function tryAutoplay() {
       if (!motion.matches && !document.hidden) playVideo();
     }
-    if (toggle) {
-      toggle.hidden = true;
-      toggle.addEventListener("click", () => playVideo(true));
-    }
-    video.addEventListener("play", updateControls);
-    video.addEventListener("pause", updateControls);
+    video.addEventListener("play", updateStatus);
+    video.addEventListener("pause", updateStatus);
     video.addEventListener("loadedmetadata", tryAutoplay);
     video.addEventListener("canplay", tryAutoplay);
     function videoUnavailable() {
-      if (toggle) toggle.hidden = true;
-      if (status) status.textContent = "The film is unavailable. You can still explore the site.";
+      if (status) status.textContent = "The film is unavailable. You can still enter Worth It Global.";
     }
     video.addEventListener("error", videoUnavailable);
     const source = video.querySelector("source");
@@ -95,7 +87,7 @@
     };
     if (typeof motion.addEventListener === "function") motion.addEventListener("change", onMotionChange);
     else if (typeof motion.addListener === "function") motion.addListener(onMotionChange);
-    updateControls();
+    updateStatus();
     tryAutoplay();
   }
   function setupAccount() {
